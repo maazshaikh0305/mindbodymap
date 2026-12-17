@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindBody Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo" aria-hidden="true">🧠</div>
+      <div>
+        <h1>MindBody Map</h1>
+        <p class="tagline">See how your brain and body build an emotion</p>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <p class="step-label" id="stepLabel"></p>
+  </header>
+
+  <main id="app">
+
+    <!-- SCREEN: Welcome, consent, participant code, group -->
+    <section class="screen" id="screen-welcome">
+      <h2 tabindex="-1">Welcome 👋</h2>
+      <p>This short activity (about 5 minutes) helps you notice what happens in your mind and body when a situation feels stressful, and why.</p>
+
+      <div class="notice">
+        <strong>Please note:</strong> MindBody Map is an <em>educational</em> tool. It is not therapy, counselling or a test, and it cannot diagnose anything.
+      </div>
+
+      <ul class="plain-list">
+        <li>Taking part is voluntary. You can stop at any time by closing this page.</li>
+        <li>We do not ask for your name or personal details on this website.</li>
+        <li>To confirm that people used the tool, we record only your participant code, group, the situation you pick, and the date and time. We do not record your other answers on these screens.</li>
+        <li>The rating forms use only the participant code you enter below.</li>
+      </ul>
+
+      <label class="check">
+        <input type="checkbox" id="consentBox">
+        <span>I have read this and I agree to take part.</span>
+      </label>
+
+      <label for="codeInput" class="field-label">Participant code</label>
+      <input type="text" id="codeInput" class="text-input" maxlength="10" autocomplete="off" placeholder="e.g. A07">
+      <p class="hint">Use the code given to you by the person who shared this link.</p>
+
+      <fieldset class="group-fieldset">
+        <legend class="field-label">Which group describes you best?</legend>
+        <label class="option"><input type="radio" name="group" value="teen"><span class="emoji" aria-hidden="true">🎒</span><span>Teenager (school)</span></label>
+        <label class="option"><input type="radio" name="group" value="college"><span class="emoji" aria-hidden="true">🎓</span><span>College student</span></label>
+        <label class="option"><input type="radio" name="group" value="adult"><span class="emoji" aria-hidden="true">💼</span><span>Adult (working or at home)</span></label>
+      </fieldset>
+
+      <p class="error" id="welcomeError" role="alert"></p>
+      <button class="btn" id="startBtn" type="button">Start</button>
+    </section>
+
+    <!-- SCREEN: Before-ratings form -->
+    <section class="screen" id="screen-pre" hidden>
+      <h2 tabindex="-1">Before we begin 📝</h2>
+      <p>Please fill in a very short rating form first. It takes about a minute.</p>
+      <p>When the form asks for your participant code, enter: <strong class="code-pill" id="codeShow"></strong></p>
+      <a class="btn" id="preFormLink" target="_blank" rel="noopener">Open the before-ratings form</a>
+      <p class="hint">The form opens in a new tab. Come back to this tab when you're done.</p>
+      <div class="btn-row">
+        <button class="btn secondary" type="button" data-goto="welcome">Back</button>
+        <button class="btn" id="preContinue" type="button">I've filled it, continue</button>
+      </div>
+    </section>
+
+    <!-- SCREEN: Scenario picker -->
+    <section class="screen" id="screen-scenario" hidden>
+      <h2 tabindex="-1">Pick a situation 🎯</h2>
+      <p>Choose the situation that feels most familiar to you. We'll use it for the rest of the activity.</p>
+      <div class="cards" id="scenarioList"></div>
+      <div class="btn-row">
+        <button class="btn secondary" type="button" data-goto="pre">Back</button>
+        <button class="btn" id="scenarioContinue" type="button" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- SCREEN: Body map (placeholder, built in Stage 2) -->
+    <section class="screen" id="screen-body" hidden>
+      <h2 tabindex="-1">Body map</h2>
+      <p>Your situation: <strong id="chosenScenario"></strong></p>
+      <p class="notice">The body map is coming in Stage 2. If you can see your chosen situation above, everything so far works.</p>
+      <div class="btn-row">
+        <button class="btn secondary" type="button" data-goto="scenario">Back</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Educational tool only. Not therapy or medical advice.
+  </footer>
+
+  <!-- content.js must come BEFORE app.js -->
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
